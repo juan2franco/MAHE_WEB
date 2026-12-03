@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venus MAHE — Flores y Eventos</title>
+  <link rel="stylesheet" href="./output.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="fondo-editorial antialiased selection:bg-[#d91e63] selection:text-white min-h-screen">
+
+  <!-- Transición en espiral al pulsar Entrar -->
+  <div id="espiral-fx" class="espiral-transicion" aria-hidden="true"></div>
+
+  <!-- PORTADA DE INICIO -->
+  <section id="pagina-inicio" class="relative h-screen w-full overflow-hidden flex flex-col justify-between px-6 py-6 text-white">
+    <div
+      class="muro-floral absolute inset-0 -z-20 bg-cover bg-center"
+      style="background-image: url('./imagenes/fondo-inicio1.jpg'), radial-gradient(circle at 30% 30%, #5c0e2e 0%, #17080f 75%);"
+    ></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/40 to-black/65"></div>
+
+    <header class="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between gap-4">
+      <span class="text-sm font-medium tracking-[0.28em] uppercase text-white drop-shadow">Venus MAHE</span>
+      <span id="api-status" class="text-xs px-3 py-1 rounded-full bg-black/55 text-white border border-white/20">
+        Verificando API...
+      </span>
+    </header>
+
+    <div class="capa-flotante relative z-10 max-w-4xl mx-auto text-center my-auto py-12 space-y-5">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-[#f26430] font-medium drop-shadow">
+        VENUS MAHE PRESENTA
+      </p>
+      <h1 class="text-5xl sm:text-7xl font-light tracking-[0.08em] uppercase text-white leading-[1.02] drop-shadow-md">
+        Una vida de aroma y amor 
+      </h1>
+      <p class="text-base sm:text-lg italic text-stone-100/95 max-w-xl mx-auto drop-shadow">
+        Flores y eventos · Empaques, cajas, floreros, canastas, baúles y corazones.
+      </p>
+      <div class="pt-4">
+        <button
+          id="btn-entrar"
+          type="button"
+          class="px-9 py-2.5 rounded-full bg-white text-[#5c0e2e] text-xs font-semibold uppercase tracking-[0.22em] hover:bg-[#f26430] hover:text-white transition-colors cursor-pointer shadow-lg"
+        >
+          Entrar
+        </button>
+      </div>
+    </div>
+
+    <footer class="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-white/85 drop-shadow">
+      <span>Flores y eventos</span>
+    </footer>
+  </section>
+
+  <!-- SITIO EDITORIAL (Estilo catálogo claro y limpio) -->
+  <div id="pagina-interior" class="hidden min-h-screen w-full bg-white text-stone-900">
+    <div class="bg-[#5c0e2e] text-white text-[11px] tracking-[0.18em] uppercase py-2 px-6 text-center">
+      Venus MAHE · Todos los arreglos incluyen tarjeta · Rosas en botón cerrado para abrir en casa
+    </div>
+
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 px-6 py-4 relative">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <button
+          id="btn-inicio"
+          type="button"
+          class="text-base font-semibold tracking-[0.26em] uppercase text-[#5c0e2e] hover:text-[#d91e63] transition-colors cursor-pointer"
+        >
+          Venus MAHE
+        </button>
+
+        <nav class="flex flex-wrap items-center gap-5 sm:gap-7 text-xs uppercase tracking-[0.16em] text-stone-700">
+          <div class="relative">
+            <button
+              id="btn-menu-productos"
+              type="button"
+              data-seccion="productos"
+              class="nav-sec py-1 text-[#5c0e2e] font-semibold border-b-2 border-[#d91e63] transition-colors cursor-pointer"
+            >
+              Productos
+            </button>
+          </div>
+          <button type="button" data-seccion="sobre-nosotros" class="nav-sec py-1 hover:text-[#d91e63] border-b-2 border-transparent transition-colors cursor-pointer">
+            Sobre nosotros
+          </button>
+          <button type="button" data-seccion="eventos" class="nav-sec py-1 hover:text-[#d91e63] border-b-2 border-transparent transition-colors cursor-pointer">
+            Eventos
+          </button>
+          <button type="button" data-seccion="asesorate" class="nav-sec py-1 hover:text-[#d91e63] border-b-2 border-transparent transition-colors cursor-pointer">
+            Asesórate
+          </button>
+        </nav>
+
+        <span id="contador-top" class="hidden sm:inline-block text-xs text-stone-500 tracking-wide"></span>
+      </div>
+
+      <!-- Menú desplegable de categorías -->
+      <div id="mega-menu-categorias" class="hidden max-w-7xl mx-auto mt-4 pt-4 border-t border-stone-200">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-left">
+          <button type="button" data-menu-cat="empaque" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+            <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Empaques</span>
+            <span class="block text-[11px] text-stone-500 mt-1">Rosas, gerberas y Ferreros Rocher</span>
+          </button>
+          <button type="button" data-menu-cat="caja" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+            <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Cajas</span>
+            <span class="block text-[11px] text-stone-500 mt-1">Rosas y gerberas en caja</span>
+          </button>
+          <button type="button" data-menu-cat="florero" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+            <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Floreros</span>
+            <span class="block text-[11px] text-stone-500 mt-1">Rosas, gerberas y mixtas</span>
+          </button>
+          <button type="button" data-menu-cat="canasta" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+            <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Canastas</span>
+            <span class="block text-[11px] text-stone-500 mt-1">Canastas y canasticas</span>
+          </button>
+          <button type="button" data-menu-cat="baul" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+            <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Baúles</span>
+            <span class="block text-[11px] text-stone-500 mt-1">Base de madera gran formato</span>
+          </button>
+          <button type="button" data-menu-cat="especial" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+            <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Copa y Corazón</span>
+            <span class="block text-[11px] text-stone-500 mt-1">Piezas especiales</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+      <!-- 1. PRODUCTOS -->
+      <section id="sec-productos" class="sec-panel space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#d91e63] font-medium">Catálogo</p>
+            <h2 id="titulo-categoria-activa" class="text-3xl sm:text-4xl font-light tracking-wide uppercase text-stone-900 mt-1">
+              Todos los arreglos
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="btn-toggle-menu"
+              type="button"
+              class="text-xs uppercase tracking-[0.14em] px-3.5 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] transition-colors cursor-pointer"
+            >
+              Ver menú de líneas
+            </button>
+            <span id="contador-resultados" class="text-xs text-stone-500"></span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div id="filtros-categoria" class="flex flex-wrap gap-2 text-xs uppercase tracking-[0.12em]">
+            <button type="button" data-cat="todos" class="btn-cat pildora-activa px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+              Todos
+            </button>
+            <button type="button" data-cat="empaque" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+              Empaques
+            </button>
+            <button type="button" data-cat="caja" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+              Cajas
+            </button>
+            <button type="button" data-cat="florero" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+              Floreros
+            </button>
+            <button type="button" data-cat="canasta" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+              Canastas y canasticas
+            </button>
+            <button type="button" data-cat="baul" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+              Baúles
+            </button>
+            <button type="button" data-cat="especial" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+              Copa y corazón
+            </button>
+          </div>
+
+          <div id="barra-subseleccion" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-9 pt-2"></div>
+      </section>
+
+      <!-- 2. SOBRE NOSOTROS -->
+      <section id="sec-sobre-nosotros" class="sec-panel hidden max-w-2xl space-y-5 py-8">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-[#d91e63] font-medium">Sobre nosotros</p>
+        <h2 class="text-3xl sm:text-4xl font-light uppercase tracking-wide text-stone-900">
+          Venus MAHE
+        </h2>
+        <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
+          Cada arreglo incluye tarjeta personalizada y se envía en rosas con el botón cerrado para que, en pocos días, disfrutes su apertura y transformación.
+        </p>
+        <p class="text-sm text-stone-500 leading-relaxed">
+          Contamos con arreglos en empaques, cajas, floreros, canastas y canasticas, baúles, copas y corazones.
+        </p>
+      </section>
+
+      <!-- 3. EVENTOS -->
+      <section id="sec-eventos" class="sec-panel hidden space-y-6 py-8">
+        <div class="max-w-xl space-y-2">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-[#d91e63] font-medium">Eventos</p>
+          <h2 class="text-3xl sm:text-4xl font-light uppercase tracking-wide text-stone-900">
+            Ambientación y montajes
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="border border-stone-200 p-6 space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c0e2e]">Empaques y Cajas</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Detalles de mano en rosas, gerberas y combinaciones con Ferreros Rocher.
+            </p>
+          </div>
+          <div class="border border-stone-200 p-6 space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c0e2e]">Floreros y Canastas</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Composiciones en base de vidrio o madera con ruscus, moño y tarjeta.
+            </p>
+          </div>
+          <div class="border border-stone-200 p-6 space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c0e2e]">Baúles, Copas y Corazones</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Piezas de 24, 50, 75 y 100 flores para ocasiones especiales.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ASESÓRATE -->
+      <section id="sec-asesorate" class="sec-panel hidden max-w-2xl space-y-5 py-8">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-[#d91e63] font-medium">Asesórate</p>
+        <h2 class="text-3xl sm:text-4xl font-light uppercase tracking-wide text-stone-900">
+          Te ayudamos a elegir
+        </h2>
+
+        <form id="form-asesoria" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="asesoria-nombre" class="block text-xs uppercase tracking-[0.12em] text-stone-600 mb-1">Nombre</label>
+              <input id="asesoria-nombre" type="text" required placeholder="Tu nombre" class="w-full h-10 px-3 text-sm border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-[#d91e63]" />
+            </div>
+            <div>
+              <label for="asesoria-ocasion" class="block text-xs uppercase tracking-[0.12em] text-stone-600 mb-1">Referencia</label>
+              <input id="asesoria-ocasion" type="text" required placeholder="Ej: 24 Rosas · Caja" class="w-full h-10 px-3 text-sm border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-[#d91e63]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="asesoria-mensaje" class="block text-xs uppercase tracking-[0.12em] text-stone-600 mb-1">Mensaje</label>
+            <textarea id="asesoria-mensaje" rows="3" required placeholder="Indica colores, dedicatoria o fecha..." class="w-full p-3 text-sm border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-[#d91e63]"></textarea>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <button
+              type="submit"
+              class="px-6 py-2.5 bg-[#5c0e2e] hover:bg-[#d91e63] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer"
+            >
+              Enviar consulta
+            </button>
+            <span id="asesoria-feedback" class="text-xs text-[#5c0e2e]"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL DE DETALLE DEL PRODUCTO -->
+  <div id="modal-producto" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6">
+    <div id="modal-producto-caja" class="bg-white text-stone-900 max-w-5xl w-full border border-stone-200 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <div class="caja-modal-centrada md:col-span-8">
+        <img id="modal-img" src="" alt="" class="img-centrada" />
+      </div>
+
+      <div class="md:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-6 border-t md:border-t-0 md:border-l border-stone-200">
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <p id="modal-subtitulo" class="text-[11px] uppercase tracking-[0.22em] text-[#d91e63] font-semibold"></p>
+            <button
+              id="btn-cerrar-modal"
+              type="button"
+              aria-label="Cerrar detalle"
+              class="text-xs uppercase tracking-[0.16em] text-stone-400 hover:text-[#5c0e2e] cursor-pointer"
+            >
+              Cerrar
+            </button>
+          </div>
+
+          <h3 id="modal-titulo" class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-stone-900"></h3>
+          <p id="modal-precio" class="text-xl font-semibold text-[#5c0e2e]"></p>
+
+          <div class="border-t border-stone-200 pt-4 space-y-2.5 text-xs text-stone-600 leading-relaxed">
+            <p id="modal-incluye" class="font-medium text-stone-800"></p>
+            <p>Las rosas se entregan en botón cerrado para que en pocos días disfrutes su apertura y transformación.</p>
+            <p id="modal-archivo-info" class="text-[11px] text-stone-400"></p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-stone-100 flex flex-col gap-2.5">
+          <button
+            id="btn-modal-asesoria"
+            type="button"
+            class="w-full px-5 py-3 bg-[#5c0e2e] hover:bg-[#d91e63] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer"
+          >
+            Ir a Asesoría
+          </button>
+          <button
+            id="btn-modal-seguir"
+            type="button"
+            class="w-full py-1.5 text-xs uppercase tracking-[0.14em] text-stone-500 hover:text-stone-900 cursor-pointer"
+          >
+            Seguir viendo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

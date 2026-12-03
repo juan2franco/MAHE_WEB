@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mahe_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME:-floristeria_ops}
+      MYSQL_USER: ${DB_USER:-mahe_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT:-3307}:3306"
+    volumes:
+      - mahe_mysql_data:/var/lib/mysql
+      - ./BACKEND/databse/schemas.sql:/docker-entrypoint-initdb.d/01_schemas.sql:ro
+      - ./BACKEND/databse/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+
+  adminer:
+    image: adminer:latest
+    container_name: mahe_adminer
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    depends_on:
+      - db
+
+volumes:
+  mahe_mysql_data:
