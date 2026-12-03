@@ -9,6 +9,12 @@ const apiStatusEl = document.getElementById("api-status");
 const navButtons = document.querySelectorAll(".nav-sec");
 const paneles = document.querySelectorAll(".sec-panel");
 const gridProductosEl = document.getElementById("grid-productos");
+const gridMasPedidosEl = document.getElementById("grid-mas-pedidos");
+const gridRecomendadosEl = document.getElementById("grid-recomendados");
+const vistaDestacadosEl = document.getElementById("vista-destacados");
+const vistaCatalogoEl = document.getElementById("vista-catalogo");
+const btnVerCatalogoEl = document.getElementById("btn-ver-catalogo");
+const btnVolverDestacadosEl = document.getElementById("btn-volver-destacados");
 const botonesCategoria = document.querySelectorAll(".btn-cat");
 const barraSubseleccionEl = document.getElementById("barra-subseleccion");
 const contadorResultadosEl = document.getElementById("contador-resultados");
@@ -54,7 +60,7 @@ const CATALOGO_MAHE = [
   { archivo: "empaque_1_gerberas.png", titulo: "1 Gerbera", categoria: "empaque", variacion: "gerberas", subtitulo: "Empaque · Gerberas", precio: 18000, incluye: "Incluye ruscus, papel, moño y tarjeta", ajuste: { x: 0, y: 0, escala: 1.2 } },
   { archivo: "empaque_3_gerberas.png", titulo: "3 Gerberas", categoria: "empaque", variacion: "gerberas", subtitulo: "Empaque · Gerberas", precio: 37000, incluye: "Incluye ruscus, papel, moño y tarjeta", ajuste: { x: 0, y: -10, escala: 1.5 } },
   { archivo: "empaque_7_gerberas.png", titulo: "7 Gerberas", categoria: "empaque", variacion: "gerberas", subtitulo: "Empaque · Gerberas", precio: 80000, incluye: "Incluye ruscus, papel, moño y tarjeta", ajuste: { x: 0, y: -20, escala: 1.1 } },
-  { archivo: "empaque_12_gerberas.png", titulo: "12 Gerberas", categoria: "empaque", variacion: "gerberas", subtitulo: "Empaque · Gerberas", precio: 125000, incluye: "Incluye ruscus, papel, moño y tarjeta", ajuste: { x: 0, y: -30, escala: 1.5} },
+  { archivo: "empaque_12_gerberas.png", titulo: "12 Gerberas", categoria: "empaque", variacion: "gerberas", subtitulo: "Empaque · Gerberas", precio: 125000, incluye: "Incluye ruscus, papel, moño y tarjeta", ajuste: { x: 0, y: -30, escala: 1.5 } },
   { archivo: "empaque_18_gerberas.png", titulo: "18 Gerberas", categoria: "empaque", variacion: "gerberas", subtitulo: "Empaque · Gerberas", precio: 165000, incluye: "Incluye ruscus, papel, moño y tarjeta", ajuste: { x: 0, y: -10, escala: 1.4 } },
   { archivo: "empaque_24_gerberas.png", titulo: "24 Gerberas", categoria: "empaque", variacion: "gerberas", subtitulo: "Empaque · Gerberas", precio: 220000, incluye: "Incluye ruscus, papel, moño y tarjeta", ajuste: { x: 0, y: -15, escala: 1 } },
   { archivo: "empaque_30_gerberas.png", titulo: "30 Gerberas", categoria: "empaque", variacion: "gerberas", subtitulo: "Empaque · Gerberas", precio: 265000, incluye: "Incluye ruscus, papel, moño y tarjeta", ajuste: { x: 0, y: -20, escala: 1.3 } },
@@ -71,7 +77,7 @@ const CATALOGO_MAHE = [
   { archivo: "caja_18_rosas.png", titulo: "18 Rosas", categoria: "caja", variacion: "rosas", subtitulo: "Caja · Rosas", precio: 205000, incluye: "Incluye ruscus, caja, moño y tarjeta", ajuste: { x: 0, y: 10, escala: 1.2 } },
   { archivo: "caja_24_rosas.png", titulo: "24 Rosas", categoria: "caja", variacion: "rosas", subtitulo: "Caja · Rosas", precio: 240000, incluye: "Incluye ruscus, caja, moño y tarjeta", ajuste: { x: 0, y: 30, escala: 1.65 } },
   { archivo: "caja_30_rosas.png", titulo: "30 Rosas", categoria: "caja", variacion: "rosas", subtitulo: "Caja · Rosas", precio: 280000, incluye: "Incluye ruscus, caja, moño y tarjeta", ajuste: { x: 0, y: -10, escala: 1.65 } },
-  { archivo: "caja_50_rosas.png", titulo: "50 Rosas", categoria: "caja", variacion: "rosas", subtitulo: "Caja · Rosas", precio: 420000, incluye: "Incluye ruscus, caja, moño y tarjeta", ajuste: { x: 0, y: -10, escala: 2.2} },
+  { archivo: "caja_50_rosas.png", titulo: "50 Rosas", categoria: "caja", variacion: "rosas", subtitulo: "Caja · Rosas", precio: 420000, incluye: "Incluye ruscus, caja, moño y tarjeta", ajuste: { x: 0, y: -10, escala: 2.2 } },
 
   // Cajas — Gerberas
   { archivo: "caja_6_gerberas.png", titulo: "6 Gerberas", categoria: "caja", variacion: "gerberas", subtitulo: "Caja · Gerberas", precio: 98000, incluye: "Incluye ruscus, caja, moño y tarjeta", ajuste: { x: 0, y: -5, escala: 1.4 } },
@@ -81,7 +87,7 @@ const CATALOGO_MAHE = [
   // Floreros — Rosas
   { archivo: "florero_12_rosas.png", titulo: "12 Rosas", categoria: "florero", variacion: "rosas", subtitulo: "Florero · Rosas", precio: 170000, incluye: "Incluye ruscus, florero, moño y tarjeta", ajuste: { x: 0, y: 0, escala: 1.46 } },
   { archivo: "florero_18_rosas.png", titulo: "18 Rosas", categoria: "florero", variacion: "rosas", subtitulo: "Florero · Rosas", precio: 215000, incluye: "Incluye ruscus, florero, moño y tarjeta", ajuste: { x: 0, y: -10, escala: 1.46 } },
-  { archivo: "florero_24_rosas.png", titulo: "24 Rosas", categoria: "florero", variacion: "rosas", subtitulo: "Florero · Rosas", precio: 290000, incluye: "Incluye ruscus, florero, moño y tarjeta", ajuste: { x: 0, y: -35, escala: 1.9} },
+  { archivo: "florero_24_rosas.png", titulo: "24 Rosas", categoria: "florero", variacion: "rosas", subtitulo: "Florero · Rosas", precio: 290000, incluye: "Incluye ruscus, florero, moño y tarjeta", ajuste: { x: 0, y: -35, escala: 1.9 } },
   { archivo: "florero_36_rosas.png", titulo: "36 Rosas", categoria: "florero", variacion: "rosas", subtitulo: "Florero · Rosas", precio: 350000, incluye: "Incluye ruscus, florero, moño y tarjeta", ajuste: { x: 0, y: -10, escala: 1.3 } },
   { archivo: "florero_50_rosas.png", titulo: "50 Rosas", categoria: "florero", variacion: "rosas", subtitulo: "Florero · Rosas", precio: 490000, incluye: "Incluye ruscus, florero, moño y tarjeta", ajuste: { x: 0, y: 0, escala: 1.1 } },
 
@@ -95,7 +101,7 @@ const CATALOGO_MAHE = [
   // Floreros — Rosas y gerberas
   { archivo: "florero_12_rosas_gerberas.png", titulo: "12 Flores (Rosas y Gerberas)", categoria: "florero", variacion: "mixtas", subtitulo: "Florero · Rosas y Gerberas", precio: 170000, incluye: "Incluye ruscus, florero, moño y tarjeta", ajuste: { x: 0, y: 0, escala: 1.2 } },
   { archivo: "florero_24_rosas_gerberas.png", titulo: "24 Flores (Rosas y Gerberas)", categoria: "florero", variacion: "mixtas", subtitulo: "Florero · Rosas y Gerberas", precio: 290000, incluye: "Incluye ruscus, florero, moño y tarjeta", ajuste: { x: 0, y: 10, escala: 1.35 } },
-  { archivo: "florero_36_rosas_gerberas.png", titulo: "36 Flores (Rosas y Gerberas)", categoria: "florero", variacion: "mixtas", subtitulo: "Florero · Rosas y Gerberas", precio: 350000, incluye: "Incluye ruscus, florero, moño y tarjeta", ajuste: { x: 0, y: -60, escala: 1.5  } },
+  { archivo: "florero_36_rosas_gerberas.png", titulo: "36 Flores (Rosas y Gerberas)", categoria: "florero", variacion: "mixtas", subtitulo: "Florero · Rosas y Gerberas", precio: 350000, incluye: "Incluye ruscus, florero, moño y tarjeta", ajuste: { x: 0, y: -60, escala: 1.5 } },
 
   // Canastas y canasticas — Rosas
   { archivo: "canasta_50_rosas.png", titulo: "50 Rosas", categoria: "canasta", variacion: "rosas", subtitulo: "Canasta · Rosas", precio: 490000, incluye: "Incluye ruscus, canasta y tarjeta", ajuste: { x: 0, y: -15, escala: 1.6 } },
@@ -107,7 +113,7 @@ const CATALOGO_MAHE = [
   // Canastas y canasticas — Gerberas
   { archivo: "canasta_50_gerberas.png", titulo: "50 Gerberas", categoria: "canasta", variacion: "gerberas", subtitulo: "Canasta · Gerberas", precio: 490000, incluye: "Incluye ruscus, canasta y tarjeta", ajuste: { x: 0, y: -40, escala: 1.7 } },
   { archivo: "canasta_75_gerberas.png", titulo: "75 Gerberas", categoria: "canasta", variacion: "gerberas", subtitulo: "Canasta · Gerberas", precio: 620000, incluye: "Incluye ruscus, canasta y tarjeta", ajuste: { x: -20, y: 0, escala: 1.2 } },
-  { archivo: "canastica_24_gerberas.png", titulo: "24 Gerberas", categoria: "canasta", variacion: "gerberas", subtitulo: "Canastica · Gerberas", precio: 290000, incluye: "Incluye base, moño y tarjeta", ajuste: { x: 0, y: -30, escala: 1.5} },
+  { archivo: "canastica_24_gerberas.png", titulo: "24 Gerberas", categoria: "canasta", variacion: "gerberas", subtitulo: "Canastica · Gerberas", precio: 290000, incluye: "Incluye base, moño y tarjeta", ajuste: { x: 0, y: -30, escala: 1.5 } },
   { archivo: "canastica_76_gerberas.png", titulo: "36 Gerberas", categoria: "canasta", variacion: "gerberas", subtitulo: "Canastica · Gerberas", precio: 350000, incluye: "Incluye base, moño y tarjeta", ajuste: { x: 0, y: -70, escala: 1.8 } },
 
   // Canastas y canasticas — Rosas y gerberas
@@ -155,6 +161,7 @@ const TITULOS_CATEGORIA = {
 let categoriaActiva = "todos";
 let variacionActiva = "todos";
 let productoEnModal = null;
+let modoCatalogoActivo = false;
 
 // Parallax en portada
 let mx = 0;
@@ -232,10 +239,17 @@ function mostrarSeccion(nombre) {
     btn.classList.toggle("border-[#d91e63]", activa);
     btn.classList.toggle("border-transparent", !activa);
   });
+
+  if (nombre === "productos" && !modoCatalogoActivo) {
+    mostrarDestacados();
+  }
 }
 
 navButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (btn.dataset.seccion === "productos") {
+      modoCatalogoActivo = false;
+    }
     mostrarSeccion(btn.dataset.seccion);
   });
 });
@@ -247,6 +261,7 @@ btnToggleMenuEl?.addEventListener("click", () => {
 botonesMenuCat.forEach((btn) => {
   btn.addEventListener("click", () => {
     const cat = btn.dataset.menuCat || "todos";
+    mostrarCatalogo();
     seleccionarCategoria(cat);
     mostrarSeccion("productos");
     megaMenuEl?.classList.add("hidden");
@@ -281,7 +296,8 @@ function abrirModalProducto(item) {
   if (modalTituloEl) modalTituloEl.textContent = item.titulo;
   if (modalPrecioEl) modalPrecioEl.textContent = formatMoney(item.precio);
   if (modalIncluyeEl) modalIncluyeEl.textContent = item.incluye;
-  
+  if (modalArchivoInfoEl) modalArchivoInfoEl.textContent = "";
+
   modalProductoEl.classList.remove("hidden");
 }
 
@@ -316,6 +332,122 @@ btnModalAsesoriaEl?.addEventListener("click", () => {
   }
   cerrarModalProducto();
   mostrarSeccion("asesorate");
+});
+
+function crearTarjetaHtml(item, idx, claseBtn = "btn-consultar-arreglo") {
+  const etiquetaCompleta = `${item.titulo} (${item.subtitulo})`;
+  return `
+    <article class="tarjeta-editorial group">
+      <div>
+        <div class="caja-arreglo-centrada">
+          <img
+            src="./imagenes/${item.archivo}"
+            alt="${etiquetaCompleta}"
+            loading="lazy"
+            style="${estiloAjusteManual(item)}"
+            onerror="this.style.display='none';"
+            class="img-centrada"
+          />
+        </div>
+
+        <div class="pt-3.5 px-1 text-center space-y-1">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-stone-900 truncate">
+            ${item.titulo}
+          </h3>
+          <p class="text-xs text-stone-500">
+            ${formatMoney(item.precio)}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-2.5 px-1 border-t border-stone-100 flex items-center justify-between gap-2 text-[11px] text-stone-400">
+        <span class="truncate">${item.incluye}</span>
+        <button
+          type="button"
+          data-idx="${idx}"
+          class="${claseBtn} shrink-0 uppercase tracking-[0.14em] font-medium text-[#5c0e2e] hover:text-[#d91e63] transition-colors cursor-pointer"
+        >
+          Consultar
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function renderizarDestacados() {
+  // Más pedidos: empaque de 24 rosas, florero de 12 rosas y canastica de 24 rosas
+  const masPedidos = [
+    CATALOGO_MAHE.find((i) => i.archivo === "empaque_24_rosas.png"),
+    CATALOGO_MAHE.find((i) => i.archivo === "florero_12_rosas.png"),
+    CATALOGO_MAHE.find((i) => i.archivo === "canastica_24_rosas.png"),
+  ].filter(Boolean);
+
+  // Productos recomendados: varios empaques, floreros y copones (copas)
+  const recomendados = [
+    CATALOGO_MAHE.find((i) => i.archivo === "empaque_12_rosas.png"),
+    CATALOGO_MAHE.find((i) => i.archivo === "empaque_7_gerberas.png"),
+    CATALOGO_MAHE.find((i) => i.archivo === "empaque_12_rosas_6_ferreros.png"),
+    CATALOGO_MAHE.find((i) => i.archivo === "florero_24_rosas.png"),
+    CATALOGO_MAHE.find((i) => i.archivo === "florero_12_rosas_gerberas.png"),
+    CATALOGO_MAHE.find((i) => i.archivo === "copa_75_rosas.png"),
+    CATALOGO_MAHE.find((i) => i.archivo === "copa_100_rosas.png"),
+  ].filter(Boolean);
+
+  if (gridMasPedidosEl) {
+    gridMasPedidosEl.innerHTML = masPedidos
+      .map((item, idx) => crearTarjetaHtml(item, idx, "btn-consultar-pedido"))
+      .join("");
+
+    gridMasPedidosEl.querySelectorAll(".btn-consultar-pedido").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = masPedidos[Number(btn.dataset.idx)];
+        if (item) abrirModalProducto(item);
+      });
+    });
+  }
+
+  if (gridRecomendadosEl) {
+    gridRecomendadosEl.innerHTML = recomendados
+      .map((item, idx) => crearTarjetaHtml(item, idx, "btn-consultar-recomendado"))
+      .join("");
+
+    gridRecomendadosEl.querySelectorAll(".btn-consultar-recomendado").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = recomendados[Number(btn.dataset.idx)];
+        if (item) abrirModalProducto(item);
+      });
+    });
+  }
+}
+
+function mostrarDestacados() {
+  modoCatalogoActivo = false;
+  vistaCatalogoEl?.classList.add("hidden");
+  vistaDestacadosEl?.classList.remove("hidden");
+  btnVolverDestacadosEl?.classList.add("hidden");
+  btnVerCatalogoEl?.classList.remove("hidden");
+  if (tituloCategoriaActivaEl) {
+    tituloCategoriaActivaEl.textContent = "Más pedidos y recomendados";
+  }
+  renderizarDestacados();
+}
+
+function mostrarCatalogo() {
+  modoCatalogoActivo = true;
+  vistaDestacadosEl?.classList.add("hidden");
+  vistaCatalogoEl?.classList.remove("hidden");
+  btnVerCatalogoEl?.classList.add("hidden");
+  btnVolverDestacadosEl?.classList.remove("hidden");
+  renderizarSubseleccion();
+  renderizarProductos();
+}
+
+btnVerCatalogoEl?.addEventListener("click", () => {
+  mostrarCatalogo();
+});
+
+btnVolverDestacadosEl?.addEventListener("click", () => {
+  mostrarDestacados();
 });
 
 function obtenerVariacionesDisponibles(cat) {
@@ -377,48 +509,10 @@ function renderizarProductos() {
   if (contadorTopEl) contadorTopEl.textContent = textoConteo;
 
   gridProductosEl.innerHTML = filtrados
-    .map((item, index) => {
-      const etiquetaCompleta = `${item.titulo} (${item.subtitulo})`;
-      return `
-        <article class="tarjeta-editorial group">
-          <div>
-            <div class="caja-arreglo-centrada">
-              <img
-                src="./imagenes/${item.archivo}"
-                alt="${etiquetaCompleta}"
-                loading="lazy"
-                style="${estiloAjusteManual(item)}"
-                onerror="this.style.display='none';"
-                class="img-centrada"
-              />
-            </div>
-
-            <div class="pt-3.5 px-1 text-center space-y-1">
-              <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-stone-900 truncate">
-                ${item.titulo}
-              </h3>
-              <p class="text-xs text-stone-500">
-                ${formatMoney(item.precio)}
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-3 pt-2.5 px-1 border-t border-stone-100 flex items-center justify-between gap-2 text-[11px] text-stone-400">
-            <span class="truncate">${item.incluye}</span>
-            <button
-              type="button"
-              data-idx="${index}"
-              class="btn-consultar-arreglo shrink-0 uppercase tracking-[0.14em] font-medium text-[#5c0e2e] hover:text-[#d91e63] transition-colors cursor-pointer"
-            >
-              Consultar
-            </button>
-          </div>
-        </article>
-      `;
-    })
+    .map((item, index) => crearTarjetaHtml(item, index, "btn-consultar-arreglo"))
     .join("");
 
-  document.querySelectorAll(".btn-consultar-arreglo").forEach((btn) => {
+  gridProductosEl.querySelectorAll(".btn-consultar-arreglo").forEach((btn) => {
     btn.addEventListener("click", () => {
       const idx = Number(btn.dataset.idx);
       const item = filtrados[idx];
@@ -444,6 +538,7 @@ function seleccionarCategoria(cat) {
 
 botonesCategoria.forEach((btn) => {
   btn.addEventListener("click", () => {
+    mostrarCatalogo();
     seleccionarCategoria(btn.dataset.cat || "todos");
   });
 });
@@ -469,6 +564,7 @@ formAsesoriaEl?.addEventListener("submit", (e) => {
 
 (async function init() {
   seleccionarCategoria("todos");
+  mostrarDestacados();
   mostrarSeccion("productos");
   await verificarSalud();
 })();

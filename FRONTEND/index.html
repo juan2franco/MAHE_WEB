@@ -28,7 +28,7 @@
     </header>
 
     <div class="capa-flotante relative z-10 max-w-4xl mx-auto text-center my-auto py-12 space-y-5">
-      <p class="text-[11px] uppercase tracking-[0.35em] text-[#f26430] font-medium drop-shadow">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-[#fbf5f2] font-medium drop-shadow">
         VENUS MAHE PRESENTA
       </p>
       <h1 class="text-5xl sm:text-7xl font-light tracking-[0.08em] uppercase text-white leading-[1.02] drop-shadow-md">
@@ -127,16 +127,31 @@
 
     <main class="max-w-7xl mx-auto px-6 py-10">
       <!-- 1. PRODUCTOS -->
-      <section id="sec-productos" class="sec-panel space-y-6">
+      <section id="sec-productos" class="sec-panel space-y-10">
+        <!-- Encabezado superior con acceso al catálogo sin que sea lo primero que salga -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-5">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.26em] text-[#d91e63] font-medium">Catálogo</p>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-[#d91e63] font-medium">Destacados</p>
             <h2 id="titulo-categoria-activa" class="text-3xl sm:text-4xl font-light tracking-wide uppercase text-stone-900 mt-1">
-              Todos los arreglos
+              Más pedidos y recomendados
             </h2>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="btn-ver-catalogo"
+              type="button"
+              class="text-xs uppercase tracking-[0.14em] px-4 py-2 rounded-full bg-[#5c0e2e] text-white hover:bg-[#d91e63] transition-colors cursor-pointer"
+            >
+              Ver catálogo
+            </button>
+            <button
+              id="btn-volver-destacados"
+              type="button"
+              class="hidden text-xs uppercase tracking-[0.14em] px-3.5 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] transition-colors cursor-pointer"
+            >
+              Más pedidos
+            </button>
             <button
               id="btn-toggle-menu"
               type="button"
@@ -148,35 +163,65 @@
           </div>
         </div>
 
-        <div class="space-y-3">
-          <div id="filtros-categoria" class="flex flex-wrap gap-2 text-xs uppercase tracking-[0.12em]">
-            <button type="button" data-cat="todos" class="btn-cat pildora-activa px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-              Todos
-            </button>
-            <button type="button" data-cat="empaque" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-              Empaques
-            </button>
-            <button type="button" data-cat="caja" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-              Cajas
-            </button>
-            <button type="button" data-cat="florero" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-              Floreros
-            </button>
-            <button type="button" data-cat="canasta" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-              Canastas y canasticas
-            </button>
-            <button type="button" data-cat="baul" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-              Baúles
-            </button>
-            <button type="button" data-cat="especial" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-              Copa y corazón
-            </button>
+        <!-- VISTA INICIAL: MÁS PEDIDOS + PRODUCTOS RECOMENDADOS -->
+        <div id="vista-destacados" class="space-y-12">
+          <!-- MÁS PEDIDOS -->
+          <div class="space-y-5">
+            <div class="flex items-baseline justify-between border-b border-stone-100 pb-2">
+              <h3 class="text-lg sm:text-xl font-light uppercase tracking-[0.14em] text-[#5c0e2e]">
+                Más pedidos
+              </h3>
+              <span class="text-[11px] uppercase tracking-[0.16em] text-stone-400">Favoritos</span>
+            </div>
+
+            <div id="grid-mas-pedidos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9"></div>
           </div>
 
-          <div id="barra-subseleccion" class="flex flex-wrap items-center gap-2"></div>
+          <!-- PRODUCTOS RECOMENDADOS -->
+          <div class="space-y-5">
+            <div class="flex items-baseline justify-between border-b border-stone-100 pb-2">
+              <h3 class="text-lg sm:text-xl font-light uppercase tracking-[0.14em] text-[#5c0e2e]">
+                Productos recomendados
+              </h3>
+              <span class="text-[11px] uppercase tracking-[0.16em] text-stone-400">Empaques, floreros y copones</span>
+            </div>
+
+            <div id="grid-recomendados" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9"></div>
+          </div>
         </div>
 
-        <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-9 pt-2"></div>
+        <!-- VISTA CATÁLOGO COMPLETO (Oculta al entrar para no mostrar el catálogo de una) -->
+        <div id="vista-catalogo" class="hidden space-y-6">
+          <div class="space-y-3">
+            <div id="filtros-categoria" class="flex flex-wrap gap-2 text-xs uppercase tracking-[0.12em]">
+              <button type="button" data-cat="todos" class="btn-cat pildora-activa px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                Todos
+              </button>
+              <button type="button" data-cat="empaque" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                Empaques
+              </button>
+              <button type="button" data-cat="caja" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                Cajas
+              </button>
+              <button type="button" data-cat="florero" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                Floreros
+              </button>
+              <button type="button" data-cat="canasta" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                Canastas y canasticas
+              </button>
+              <button type="button" data-cat="baul" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                Baúles
+              </button>
+              <button type="button" data-cat="especial" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                Copa y corazón
+              </button>
+            </div>
+
+            <div id="barra-subseleccion" class="flex flex-wrap items-center gap-2"></div>
+          </div>
+
+          <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-9 pt-2"></div>
+        </div>
       </section>
 
       <!-- 2. SOBRE NOSOTROS -->
