@@ -1,13 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  /* Variables de movimiento y scroll */
   --mx: 0;
   --my: 0;
   --sy: 0px;
   --scroll-progreso: 0;
 
-  /* Paleta base y acentos */
   --p-0190: #d91e63;
   --or-077: #696868;
   --rp-116: #5c0e2e;
@@ -26,9 +24,6 @@
   --borde-sutil: #e8dcd7;
 }
 
-/* ==========================================================================
-   ANIMACIONES
-   ========================================================================== */
 @keyframes giro-espiral-entrada {
   0% {
     opacity: 0;
@@ -87,9 +82,6 @@
   }
 }
 
-/* ==========================================================================
-   CAPA BASE
-   ========================================================================== */
 @layer base {
   body {
     background-color: var(--terracota-principal);
@@ -97,19 +89,12 @@
   }
 }
 
-/* ==========================================================================
-   COMPONENTES
-   ========================================================================== */
 @layer components {
   .fondo-editorial {
-    #banner-mas-pedidos img {
-  object-position: center 60%;
-  }
     background-color: var(--terracota-principal);
     color: var(--bg-blanco);
   }
 
-  /* Transición en espiral */
   .espiral-transicion {
     position: fixed;
     left: 50%;
@@ -134,7 +119,6 @@
     animation: giro-espiral-entrada 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  /* Portada */
   .muro-floral {
     animation: paneo-muro 8s ease-in-out infinite;
     will-change: transform;
@@ -155,7 +139,114 @@
     transform: none;
   }
 
-  /* Tarjetas de producto */
+  /* Botones editoriales sobrios y refinados */
+  .btn-editorial-claro {
+    background-color: var(--bg-blanco);
+    color: var(--rp-116);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 2px;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  }
+
+  .btn-editorial-claro:hover {
+    background-color: var(--rp-116);
+    color: var(--bg-blanco);
+    border-color: var(--bg-blanco);
+    transform: translateY(-1px);
+  }
+
+  .btn-editorial-primario {
+    background-color: var(--rp-116);
+    color: var(--bg-blanco);
+    border: 1px solid var(--rp-116);
+    border-radius: 2px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  }
+
+  .btn-editorial-primario:hover {
+    background-color: var(--p-0190);
+    border-color: var(--p-0190);
+    transform: translateY(-1px);
+  }
+
+  .btn-editorial-outline {
+    background-color: transparent;
+    color: var(--texto-oscuro);
+    border: 1px solid var(--borde-sutil);
+    border-radius: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-editorial-outline:hover {
+    border-color: var(--rp-116);
+    color: var(--rp-116);
+    background-color: var(--fondo-terracota-suave);
+  }
+
+  .btn-filtro-editorial {
+    background-color: var(--bg-blanco);
+    color: var(--texto-secundario);
+    border: 1px solid var(--borde-sutil);
+    border-radius: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-filtro-editorial:hover {
+    border-color: var(--terracota-principal);
+    color: var(--rp-116);
+    background-color: var(--fondo-terracota-suave);
+  }
+
+  .btn-filtro-editorial.activo,
+  .btn-filtro-editorial.pildora-activa {
+    background-color: var(--rp-116);
+    color: var(--bg-blanco);
+    border-color: var(--rp-116);
+  }
+
+  .btn-subfiltro-editorial {
+    background-color: var(--bg-blanco);
+    color: var(--texto-secundario);
+    border: 1px solid var(--borde-sutil);
+    border-radius: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-subfiltro-editorial:hover {
+    border-color: var(--terracota-principal);
+    color: var(--rp-116);
+  }
+
+  .btn-subfiltro-editorial.activa {
+    background-color: var(--terracota-oscuro);
+    color: var(--bg-blanco);
+    border-color: var(--terracota-oscuro);
+  }
+
+  .btn-texto-editorial {
+    color: var(--texto-secundario);
+    background: transparent;
+    border: none;
+    transition: color 0.2s ease;
+  }
+
+  .btn-texto-editorial:hover {
+    color: var(--rp-116);
+  }
+
+  .btn-consultar-tarjeta {
+    color: var(--rp-116);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-consultar-tarjeta:hover {
+    color: var(--p-0190);
+    border-bottom-color: var(--p-0190);
+  }
+
+  /* Tarjetas uniformes con marco grande */
   .tarjeta-editorial {
     display: flex;
     flex-direction: column;
@@ -183,137 +274,43 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    border-radius: 8px;
     background-color: var(--bg-crema-suave);
-    background-image: url("./imagenes/fondo_arreglos.png");
-    background-size: cover;
-    background-position: var(--bg-px, center) var(--bg-py, center);
-    background-repeat: no-repeat;
   }
 
   .caja-arreglo-centrada {
-    height: 205px;
-    padding: 28px;
-    border-radius: 6px;
+    height: 310px;
+    padding: 14px;
   }
 
   .caja-modal-centrada {
-    height: 310px;
-    padding: 36px;
+    height: 400px;
+    padding: 20px;
   }
 
   @media (min-width: 768px) {
     .caja-modal-centrada {
-      height: 400px;
-      padding: 44px;
+      height: 560px;
+      padding: 28px;
     }
   }
 
-  .caja-arreglo-centrada .img-centrada {
-    position: relative;
-    z-index: 2;
-    display: block;
-    margin: auto;
-    max-width: 72%;
-    max-height: 72%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    object-position: center center;
-  }
-
+  .caja-arreglo-centrada .img-centrada,
   .caja-modal-centrada .img-centrada {
-    position: relative;
-    z-index: 2;
-    display: block;
-    margin: auto;
-    max-width: 78%;
-    max-height: 78%;
+    max-width: 100%;
+    max-height: 100%;
     width: auto;
     height: auto;
+    display: block;
     object-fit: contain;
     object-position: center center;
+    transition: transform 0.35s ease;
   }
 
-  /* Píldoras y filtros */
-  .pildora-activa {
-    background-color: var(--terracota-oscuro);
-    color: var(--bg-blanco);
-    border-color: var(--terracota-oscuro);
-  }
-
-  .pildora-sub-activa {
-    background: linear-gradient(135deg, var(--terracota-principal) 0%, var(--or-077) 100%);
-    color: var(--bg-blanco);
-    border-color: transparent;
-  }
-
-  .btn-terracota,
-  .btn-consultar {
-    background-color: var(--terracota-principal);
-    color: var(--bg-blanco);
-    border: 1.5px solid var(--terracota-principal);
-    padding: 0.7rem 1.5rem;
-    border-radius: 9999px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    box-shadow: 0 4px 12px rgba(168, 84, 58, 0.25);
-    transition: all 0.25s ease;
-    cursor: pointer;
-  }
-
-  .btn-terracota:hover,
-  .btn-consultar:hover {
-    background-color: var(--terracota-oscuro);
-    border-color: var(--terracota-oscuro);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(135, 62, 40, 0.35);
-  }
-
-  .btn-terracota:active,
-  .btn-consultar:active {
-    transform: translateY(0);
-  }
-
-  .btn-filtro {
-    background-color: var(--bg-blanco);
-    color: var(--texto-oscuro);
-    border: 1.5px solid var(--borde-sutil);
-    padding: 0.5rem 1.15rem;
-    border-radius: 9999px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    cursor: pointer;
-  }
-
-  .btn-filtro:hover {
-    border-color: var(--terracota-principal);
-    color: var(--terracota-principal);
-    background-color: var(--terracota-suave);
-  }
-
-  .btn-filtro.activo,
-  .filtro-activo,
-  button.active {
-    background-color: var(--terracota-oscuro);
-    color: var(--bg-blanco);
-    border-color: var(--terracota-oscuro);
-    border-radius: 9999px;
-    box-shadow: 0 3px 10px rgba(43, 33, 30, 0.22);
-    transition: background-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .btn-filtro.activo:hover,
-  .filtro-activo:hover,
-  button.active:hover {
-    background-color: var(--terracota-hover);
-    border-color: var(--terracota-hover);
-    transform: translateY(-1px);
-  }
-
-  /* Títulos encima de cada banner */
+  /* Banners desplegables */
   .seccion-desplegable {
-    max-width: 1120px;
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
   }
 
@@ -350,6 +347,10 @@
     transition: transform 0.5s ease;
   }
 
+  #banner-mas-pedidos img {
+    object-position: center 75%;
+  }
+
   .banner-categoria:hover img {
     transform: scale(1.03);
   }
@@ -372,32 +373,31 @@
   .banner-indicador {
     background-color: var(--rp-116);
     color: #ffffff;
-    border: 3px solid #ffffff;
-    padding: 16px 32px;
-    border-radius: 9999px;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    padding: 13px 28px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
 
   .banner-categoria:hover .banner-indicador {
     background-color: #ffffff;
     color: var(--rp-116);
-    border-color: var(--rp-116);
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+    border-color: #ffffff;
+    transform: translateY(-2px);
   }
 
   .banner-indicador .flecha {
     display: inline-block;
     transition: transform 0.3s ease;
-    font-size: 14px;
+    font-size: 12px;
   }
 
   .banner-categoria.activo .flecha,
@@ -414,6 +414,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+    align-items: stretch;
   }
 
   @media (max-width: 768px) {
@@ -432,8 +433,8 @@
     }
 
     .banner-indicador {
-      padding: 14px 26px;
-      font-size: 13px;
+      padding: 12px 24px;
+      font-size: 12px;
     }
 
     .grid-arreglos {
@@ -442,9 +443,6 @@
   }
 }
 
-/* ==========================================================================
-   UTILIDADES Y ACCESIBILIDAD
-   ========================================================================== */
 @layer utilities {
   .hidden {
     display: none !important;

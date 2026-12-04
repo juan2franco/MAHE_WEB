@@ -42,7 +42,7 @@
         <button
           id="btn-entrar"
           type="button"
-          class="px-9 py-2.5 rounded-full bg-white text-[#5c0e2e] text-xs font-semibold uppercase tracking-[0.22em] hover:bg-[#f26430] hover:text-white transition-colors cursor-pointer shadow-lg"
+          class="btn-editorial-claro px-9 py-2.5 text-xs font-semibold uppercase tracking-[0.22em] cursor-pointer shadow-lg"
         >
           Entrar
         </button>
@@ -100,31 +100,31 @@
       <!-- Menú desplegable de categorías -->
       <div id="mega-menu-categorias" class="hidden max-w-7xl mx-auto mt-4 pt-4 border-t border-stone-200">
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4 text-left">
-          <button type="button" data-menu-cat="empaque" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+          <button type="button" data-menu-cat="empaque" class="btn-menu-cat group p-3 hover:bg-stone-50 text-left cursor-pointer">
             <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Empaques</span>
             <span class="block text-[11px] text-stone-500 mt-1">Rosas, gerberas y Ferreros Rocher</span>
           </button>
-          <button type="button" data-menu-cat="caja" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+          <button type="button" data-menu-cat="caja" class="btn-menu-cat group p-3 hover:bg-stone-50 text-left cursor-pointer">
             <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Cajas</span>
             <span class="block text-[11px] text-stone-500 mt-1">Rosas y gerberas en caja</span>
           </button>
-          <button type="button" data-menu-cat="florero" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+          <button type="button" data-menu-cat="florero" class="btn-menu-cat group p-3 hover:bg-stone-50 text-left cursor-pointer">
             <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Floreros</span>
             <span class="block text-[11px] text-stone-500 mt-1">Rosas, gerberas y mixtas</span>
           </button>
-          <button type="button" data-menu-cat="canasta" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+          <button type="button" data-menu-cat="canasta" class="btn-menu-cat group p-3 hover:bg-stone-50 text-left cursor-pointer">
             <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Canastas</span>
             <span class="block text-[11px] text-stone-500 mt-1">Canastas y canasticas</span>
           </button>
-          <button type="button" data-menu-cat="baul" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+          <button type="button" data-menu-cat="baul" class="btn-menu-cat group p-3 hover:bg-stone-50 text-left cursor-pointer">
             <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Baúles</span>
             <span class="block text-[11px] text-stone-500 mt-1">Base de madera gran formato</span>
           </button>
-          <button type="button" data-menu-cat="especial" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+          <button type="button" data-menu-cat="especial" class="btn-menu-cat group p-3 hover:bg-stone-50 text-left cursor-pointer">
             <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Copa y Corazón</span>
             <span class="block text-[11px] text-stone-500 mt-1">Piezas especiales</span>
           </button>
-          <button type="button" data-menu-cat="variedades" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+          <button type="button" data-menu-cat="variedades" class="btn-menu-cat group p-3 hover:bg-stone-50 text-left cursor-pointer">
             <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Variedades</span>
             <span class="block text-[11px] text-stone-500 mt-1">Lirios, anturios, floreros y mixtos</span>
           </button>
@@ -147,7 +147,7 @@
             <button
               id="btn-toggle-menu"
               type="button"
-              class="text-xs uppercase tracking-[0.14em] px-3.5 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] transition-colors cursor-pointer"
+              class="btn-editorial-outline px-4 py-2 text-xs uppercase tracking-[0.14em] cursor-pointer"
             >
               Ver menú de líneas
             </button>
@@ -176,28 +176,27 @@
               </div>
             </button>
 
-            <!-- Desplegable del catálogo general con su menú de categorías -->
             <div id="contenedor-catalogo-desplegable" class="contenedor-productos hidden">
               <div id="filtros-categoria" class="flex flex-wrap gap-2 text-xs uppercase tracking-[0.12em] mb-6">
-                <button type="button" data-cat="todos" class="btn-cat pildora-activa px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                <button type="button" data-cat="todos" class="btn-cat btn-filtro-editorial activo px-4 py-2 cursor-pointer">
                   Todos
                 </button>
-                <button type="button" data-cat="empaque" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                <button type="button" data-cat="empaque" class="btn-cat btn-filtro-editorial px-4 py-2 cursor-pointer">
                   Empaques
                 </button>
-                <button type="button" data-cat="caja" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                <button type="button" data-cat="caja" class="btn-cat btn-filtro-editorial px-4 py-2 cursor-pointer">
                   Cajas
                 </button>
-                <button type="button" data-cat="florero" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                <button type="button" data-cat="florero" class="btn-cat btn-filtro-editorial px-4 py-2 cursor-pointer">
                   Floreros
                 </button>
-                <button type="button" data-cat="canasta" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                <button type="button" data-cat="canasta" class="btn-cat btn-filtro-editorial px-4 py-2 cursor-pointer">
                   Canastas y canasticas
                 </button>
-                <button type="button" data-cat="baul" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                <button type="button" data-cat="baul" class="btn-cat btn-filtro-editorial px-4 py-2 cursor-pointer">
                   Baúles
                 </button>
-                <button type="button" data-cat="especial" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                <button type="button" data-cat="especial" class="btn-cat btn-filtro-editorial px-4 py-2 cursor-pointer">
                   Copa y corazón
                 </button>
               </div>
@@ -225,7 +224,6 @@
               </div>
             </button>
 
-            <!-- Desplegable de variedades con filtro de floreros, lirios, anturios y mixtas -->
             <div id="contenedor-variedades-desplegable" class="contenedor-productos hidden">
               <div id="barra-subseleccion" class="flex flex-wrap items-center gap-2 mb-6"></div>
               <div id="grid-variedades" class="grid-arreglos"></div>
@@ -325,8 +323,8 @@
 
       <!-- 4. ASESÓRATE -->
       <section id="sec-asesorate" class="sec-panel hidden max-w-2xl space-y-5 py-8">
-        <p class="text-[11px] uppercase tracking-[0.28em] text-[#d91e63] font-medium">Asesórate</p>
-        <h2 class="text-3xl sm:text-4xl font-light uppercase tracking-wide text-stone-900">
+        <p id="asesoria-etiqueta" class="text-[11px] uppercase tracking-[0.28em] text-[#d91e63] font-medium">Asesórate</p>
+        <h2 id="asesoria-titulo" class="text-3xl sm:text-4xl font-light uppercase tracking-wide text-stone-900">
           Te ayudamos a elegir
         </h2>
 
@@ -347,12 +345,13 @@
             <textarea id="asesoria-mensaje" rows="3" required placeholder="Indica colores, dedicatoria o fecha..." class="w-full p-3 text-sm border border-stone-300 bg-white text-stone-900 focus:outline-none focus:border-[#d91e63]"></textarea>
           </div>
 
-          <div class="flex items-center gap-4">
+          <div class="flex flex-wrap items-center gap-4">
             <button
+              id="btn-enviar-whatsapp"
               type="submit"
-              class="px-6 py-2.5 bg-[#5c0e2e] hover:bg-[#d91e63] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer"
+              class="btn-editorial-primario px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer"
             >
-              Enviar consulta
+              Enviar consulta por WhatsApp
             </button>
             <span id="asesoria-feedback" class="text-xs text-[#5c0e2e]"></span>
           </div>
@@ -363,47 +362,63 @@
 
   <!-- MODAL DE DETALLE DEL PRODUCTO -->
   <div id="modal-producto" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6">
-    <div id="modal-producto-caja" class="bg-white text-stone-900 max-w-5xl w-full border border-stone-200 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
-      <div class="caja-modal-centrada md:col-span-8">
+    <div id="modal-producto-caja" class="bg-white text-stone-900 max-w-6xl w-full border border-stone-200 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <div class="caja-modal-centrada md:col-span-7">
         <img id="modal-img" src="" alt="" class="img-centrada" />
       </div>
 
-      <div class="md:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-6 border-t md:border-t-0 md:border-l border-stone-200">
-        <div class="space-y-4">
+      <div class="md:col-span-5 p-6 sm:p-9 flex flex-col justify-between gap-6 border-t md:border-t-0 md:border-l border-stone-200">
+        <div class="space-y-5">
           <div class="flex items-start justify-between gap-3">
-            <p id="modal-subtitulo" class="text-[11px] uppercase tracking-[0.22em] text-[#d91e63] font-semibold"></p>
+            <p id="modal-subtitulo" class="text-xs uppercase tracking-[0.22em] text-[#d91e63] font-semibold"></p>
             <button
               id="btn-cerrar-modal"
               type="button"
               aria-label="Cerrar detalle"
-              class="text-xs uppercase tracking-[0.16em] text-stone-400 hover:text-[#5c0e2e] cursor-pointer"
+              class="btn-texto-editorial text-xs uppercase tracking-[0.16em] cursor-pointer"
             >
               Cerrar
             </button>
           </div>
 
-          <h3 id="modal-titulo" class="text-2xl sm:text-3xl font-light uppercase tracking-wide text-stone-900"></h3>
-          <p id="modal-precio" class="text-xl font-semibold text-[#5c0e2e]"></p>
+          <div class="space-y-2">
+            <h3 id="modal-titulo" class="text-3xl sm:text-4xl font-light uppercase tracking-wide text-stone-900 leading-tight"></h3>
+            <p id="modal-precio" class="text-2xl font-semibold text-[#5c0e2e]"></p>
+          </div>
 
-          <div class="border-t border-stone-200 pt-4 space-y-2.5 text-xs text-stone-600 leading-relaxed">
-            <p id="modal-incluye" class="font-medium text-stone-800"></p>
+          <div class="border-t border-stone-200 pt-4 space-y-3">
+            <p class="text-xs uppercase tracking-[0.2em] text-stone-500 font-medium">
+              Especificaciones
+            </p>
+            <dl id="modal-especificaciones" class="divide-y divide-stone-100 border-y border-stone-100 text-sm text-stone-700"></dl>
+          </div>
+
+          <div class="space-y-2.5 text-sm text-stone-600 leading-relaxed">
+            <p id="modal-incluye" class="font-medium text-stone-900"></p>
             <p>Las rosas se entregan en botón cerrado para que en pocos días disfrutes su apertura y transformación.</p>
-            <p id="modal-archivo-info" class="text-[11px] text-stone-400"></p>
+            <p id="modal-archivo-info" class="text-xs text-stone-400"></p>
           </div>
         </div>
 
         <div class="pt-4 border-t border-stone-100 flex flex-col gap-2.5">
           <button
+            id="btn-modal-comprar"
+            type="button"
+            class="btn-editorial-primario w-full px-5 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] cursor-pointer"
+          >
+            Quiero este
+          </button>
+          <button
             id="btn-modal-asesoria"
             type="button"
-            class="w-full px-5 py-3 bg-[#5c0e2e] hover:bg-[#d91e63] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer"
+            class="btn-editorial-outline w-full px-5 py-3 text-xs uppercase tracking-[0.16em] cursor-pointer"
           >
             Ir a Asesoría
           </button>
           <button
             id="btn-modal-seguir"
             type="button"
-            class="w-full py-1.5 text-xs uppercase tracking-[0.14em] text-stone-500 hover:text-stone-900 cursor-pointer"
+            class="btn-texto-editorial w-full py-1.5 text-xs uppercase tracking-[0.14em] cursor-pointer"
           >
             Seguir viendo
           </button>
