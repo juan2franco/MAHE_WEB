@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="fondo-editorial antialiased selection:bg-[#d91e63] selection:text-white min-h-screen">
+  <div data-ui="scrollProxy" aria-hidden="true"></div>
 
   <!-- Transición en espiral al pulsar Entrar -->
   <div id="espiral-fx" class="espiral-transicion" aria-hidden="true"></div>
@@ -16,7 +17,7 @@
   <section id="pagina-inicio" class="relative h-screen w-full overflow-hidden flex flex-col justify-between px-6 py-6 text-white">
     <div
       class="muro-floral absolute inset-0 -z-20 bg-cover bg-center"
-      style="background-image: url('./imagenes/fondo-inicio1.jpg'), radial-gradient(circle at 30% 30%, #5c0e2e 0%, #17080f 75%);"
+      style="background-image: url('./imagenes/portada.svg'), radial-gradient(circle at 30% 30%, #5c0e2e 0%, #17080f 75%);"
     ></div>
     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/40 to-black/65"></div>
 
@@ -29,10 +30,10 @@
 
     <div class="capa-flotante relative z-10 max-w-4xl mx-auto text-center my-auto py-12 space-y-5">
       <p class="text-[11px] uppercase tracking-[0.35em] text-[#fbf5f2] font-medium drop-shadow">
-        VENUS MAHE PRESENTA
+        Acércate más
       </p>
       <h1 class="text-5xl sm:text-7xl font-light tracking-[0.08em] uppercase text-white leading-[1.02] drop-shadow-md">
-        Una vida de aroma y amor 
+        Una vida de flores y amor
       </h1>
       <p class="text-base sm:text-lg italic text-stone-100/95 max-w-xl mx-auto drop-shadow">
         Flores y eventos · Empaques, cajas, floreros, canastas, baúles y corazones.
@@ -60,6 +61,8 @@
     </div>
 
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 px-6 py-4 relative">
+      <div id="barra-progreso-scroll" class="progreso-scroll" aria-hidden="true"></div>
+
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <button
           id="btn-inicio"
@@ -128,12 +131,11 @@
     <main class="max-w-7xl mx-auto px-6 py-10">
       <!-- 1. PRODUCTOS -->
       <section id="sec-productos" class="sec-panel space-y-10">
-        <!-- Encabezado superior con acceso al catálogo sin que sea lo primero que salga -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-5">
           <div>
             <p class="text-[11px] uppercase tracking-[0.26em] text-[#d91e63] font-medium">Destacados</p>
             <h2 id="titulo-categoria-activa" class="text-3xl sm:text-4xl font-light tracking-wide uppercase text-stone-900 mt-1">
-              Más pedidos y recomendados
+              Nuestra selección
             </h2>
           </div>
 
@@ -163,34 +165,54 @@
           </div>
         </div>
 
-        <!-- VISTA INICIAL: MÁS PEDIDOS + PRODUCTOS RECOMENDADOS -->
+        <!-- VISTA INICIAL: BANNERS DESPLEGABLES -->
         <div id="vista-destacados" class="space-y-12">
-          <!-- MÁS PEDIDOS -->
-          <div class="space-y-5">
-            <div class="flex items-baseline justify-between border-b border-stone-100 pb-2">
-              <h3 class="text-lg sm:text-xl font-light uppercase tracking-[0.14em] text-[#5c0e2e]">
-                Más pedidos
-              </h3>
-              <span class="text-[11px] uppercase tracking-[0.16em] text-stone-400">Favoritos</span>
-            </div>
+          <!-- SECCIÓN 1: DISEÑOS MÁS PEDIDOS -->
+          <section class="seccion-desplegable">
+            <h2 class="titulo-encima-banner">Diseños mas pedidos</h2>
 
-            <div id="grid-mas-pedidos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9"></div>
-          </div>
+            <button
+              type="button"
+              id="banner-mas-pedidos"
+              class="banner-categoria"
+              aria-expanded="false"
+            >
+              <img src="./imagenes/mas_pedidos.png" alt="Diseños mas pedidos" />
+              <div class="banner-overlay">
+                <span class="banner-indicador">
+                  <span class="banner-estado-texto">Ver diseños</span>
+                  <span class="flecha">▼</span>
+                </span>
+              </div>
+            </button>
 
-          <!-- PRODUCTOS RECOMENDADOS -->
-          <div class="space-y-5">
-            <div class="flex items-baseline justify-between border-b border-stone-100 pb-2">
-              <h3 class="text-lg sm:text-xl font-light uppercase tracking-[0.14em] text-[#5c0e2e]">
-                Productos recomendados
-              </h3>
-              <span class="text-[11px] uppercase tracking-[0.16em] text-stone-400">Empaques, floreros y copones</span>
-            </div>
+            <div id="grid-mas-pedidos" class="contenedor-productos grid-arreglos hidden"></div>
+          </section>
 
-            <div id="grid-recomendados" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9"></div>
-          </div>
+          <!-- SECCIÓN 2: NUESTRA RECOMENDACIONES -->
+          <section class="seccion-desplegable">
+            <h2 class="titulo-encima-banner">Nuestra recomendaciones</h2>
+
+            <button
+              type="button"
+              id="banner-recomendados"
+              class="banner-categoria"
+              aria-expanded="false"
+            >
+              <img src="./imagenes/recomendaciones.png" alt="Nuestra recomendaciones" />
+              <div class="banner-overlay">
+                <span class="banner-indicador">
+                  <span class="banner-estado-texto">Ver diseños</span>
+                  <span class="flecha">▼</span>
+                </span>
+              </div>
+            </button>
+
+            <div id="grid-recomendados" class="contenedor-productos grid-arreglos hidden"></div>
+          </section>
         </div>
 
-        <!-- VISTA CATÁLOGO COMPLETO (Oculta al entrar para no mostrar el catálogo de una) -->
+        <!-- VISTA CATÁLOGO COMPLETO -->
         <div id="vista-catalogo" class="hidden space-y-6">
           <div class="space-y-3">
             <div id="filtros-categoria" class="flex flex-wrap gap-2 text-xs uppercase tracking-[0.12em]">
@@ -248,19 +270,19 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="border border-stone-200 p-6 space-y-2">
+          <div class="border border-stone-200 p-6 space-y-2 tarjeta-evento">
             <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c0e2e]">Empaques y Cajas</h3>
             <p class="text-xs text-stone-600 leading-relaxed">
               Detalles de mano en rosas, gerberas y combinaciones con Ferreros Rocher.
             </p>
           </div>
-          <div class="border border-stone-200 p-6 space-y-2">
+          <div class="border border-stone-200 p-6 space-y-2 tarjeta-evento">
             <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c0e2e]">Floreros y Canastas</h3>
             <p class="text-xs text-stone-600 leading-relaxed">
               Composiciones en base de vidrio o madera con ruscus, moño y tarjeta.
             </p>
           </div>
-          <div class="border border-stone-200 p-6 space-y-2">
+          <div class="border border-stone-200 p-6 space-y-2 tarjeta-evento">
             <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c0e2e]">Baúles, Copas y Corazones</h3>
             <p class="text-xs text-stone-600 leading-relaxed">
               Piezas de 24, 50, 75 y 100 flores para ocasiones especiales.

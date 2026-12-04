@@ -2,9 +2,10 @@
 
 :root {
   /* Variables de movimiento y scroll */
-  --mx: 0px;
-  --my: 0px;
+  --mx: 0;
+  --my: 0;
   --sy: 0px;
+  --scroll-progreso: 0;
 
   /* Paleta base y acentos */
   --p-0190: #d91e63;
@@ -25,7 +26,9 @@
   --borde-sutil: #e8dcd7;
 }
 
-/* Animaciones */
+/* ==========================================================================
+   ANIMACIONES
+   ========================================================================== */
 @keyframes giro-espiral-entrada {
   0% {
     opacity: 0;
@@ -61,42 +64,32 @@
   }
 }
 
-/* Capas y transiciones */
-.espiral-transicion {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  z-index: 60;
-  width: min(75vw, 520px);
-  height: min(75vw, 520px);
-  border-radius: 9999px;
-  pointer-events: none;
-  opacity: 0;
-  background: conic-gradient(
-    from 0deg,
-    var(--p-0190),
-    var(--or-077),
-    var(--rp-116),
-    var(--p-0190)
-  );
-  filter: blur(2px);
+@keyframes mover-muro-floral {
+  0% {
+    transform: translate3d(calc(var(--mx) * -28px), calc(var(--my) * -20px), 0) scale(1.12);
+  }
+  50% {
+    transform: translate3d(calc(var(--mx) * -28px - 14px), calc(var(--my) * -20px - 10px), 0) scale(1.17);
+  }
+  100% {
+    transform: translate3d(calc(var(--mx) * -28px), calc(var(--my) * -20px), 0) scale(1.12);
+  }
 }
 
-.espiral-activa {
-  animation: giro-espiral-entrada 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+@keyframes desplegarSuave {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.muro-floral {
-  animation: paneo-muro 8s ease-in-out infinite;
-  will-change: transform;
-}
-
-.capa-flotante {
-  animation: flotar-inicio 4.2s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Capa base */
+/* ==========================================================================
+   CAPA BASE
+   ========================================================================== */
 @layer base {
   body {
     background-color: var(--terracota-principal);
@@ -104,13 +97,62 @@
   }
 }
 
-/* Componentes */
+/* ==========================================================================
+   COMPONENTES
+   ========================================================================== */
 @layer components {
   .fondo-editorial {
     background-color: var(--terracota-principal);
     color: var(--bg-blanco);
   }
 
+  /* Transición en espiral */
+  .espiral-transicion {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 60;
+    width: min(75vw, 520px);
+    height: min(75vw, 520px);
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0;
+    background: conic-gradient(
+      from 0deg,
+      var(--p-0190),
+      var(--or-077),
+      var(--rp-116),
+      var(--p-0190)
+    );
+    filter: blur(2px);
+  }
+
+  .espiral-activa {
+    animation: giro-espiral-entrada 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Portada */
+  .muro-floral {
+    animation: paneo-muro 8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .capa-flotante {
+    animation: flotar-inicio 4.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  #pagina-inicio .muro-floral {
+    animation: mover-muro-floral 9s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  #pagina-inicio .capa-flotante {
+    animation: none;
+    transform: none;
+  }
+
+  /* Tarjetas de producto */
   .tarjeta-editorial {
     display: flex;
     flex-direction: column;
@@ -139,45 +181,58 @@
     justify-content: center;
     overflow: hidden;
     background-color: var(--bg-crema-suave);
-    background-image: url("imagenes/fondo_arreglos.png");
-    background-size: 180% auto, 132% auto;
-    background-position: center 38%, center 38%;
-    background-repeat: no-repeat, no-repeat;
+    background-image: url("./imagenes/fondo_arreglos.png");
+    background-size: 180% auto;
+    background-position: var(--bg-px, center) var(--bg-py, 38%);
+    background-repeat: no-repeat;
   }
 
+  /* Cajas más compactas y arreglos claramente más pequeños */
   .caja-arreglo-centrada {
-    height: 270px;
-    padding: 20px;
+    height: 190px;
+    padding: 26px;
     border-radius: 6px;
   }
 
   .caja-modal-centrada {
-    height: 380px;
+    height: 300px;
     padding: 32px;
   }
 
   @media (min-width: 768px) {
     .caja-modal-centrada {
-      height: 500px;
+      height: 390px;
       padding: 40px;
     }
   }
 
-  .caja-arreglo-centrada .img-centrada,
-  .caja-modal-centrada .img-centrada {
+  .caja-arreglo-centrada .img-centrada {
     position: relative;
     z-index: 2;
     display: block;
     margin: auto;
-    max-width: 100%;
-    max-height: 100%;
+    max-width: 72%;
+    max-height: 72%;
     width: auto;
     height: auto;
     object-fit: contain;
     object-position: center center;
   }
 
-  /* Píldoras y estados activos */
+  .caja-modal-centrada .img-centrada {
+    position: relative;
+    z-index: 2;
+    display: block;
+    margin: auto;
+    max-width: 78%;
+    max-height: 78%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  /* Píldoras y filtros */
   .pildora-activa {
     background-color: var(--terracota-oscuro);
     color: var(--bg-blanco);
@@ -190,7 +245,6 @@
     border-color: transparent;
   }
 
-  /* Botones principales */
   .btn-terracota,
   .btn-consultar {
     background-color: var(--terracota-principal);
@@ -218,7 +272,6 @@
     transform: translateY(0);
   }
 
-  /* Botones de filtro */
   .btn-filtro {
     background-color: var(--bg-blanco);
     color: var(--texto-oscuro);
@@ -255,34 +308,154 @@
     border-color: var(--terracota-hover);
     transform: translateY(-1px);
   }
+
+  /* Títulos encima de cada banner (fuera del fondo verde para máxima lectura) */
+  .seccion-desplegable {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .titulo-encima-banner {
+    display: block;
+    margin: 0 0 12px 2px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rp-116);
+  }
+
+  .banner-categoria {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    border: 2px solid var(--borde-terracota);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    display: block;
+    background-color: #1f331d;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  }
+
+  .banner-categoria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .banner-categoria:hover img {
+    transform: scale(1.03);
+  }
+
+  /* Centrado / posicionamiento del botón grande "Ver diseños" */
+  .banner-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 36px;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.04) 0%,
+      rgba(0, 0, 0, 0.16) 60%,
+      rgba(0, 0, 0, 0.36) 100%
+    );
+  }
+
+  /* Botón grande y muy visible */
+  .banner-indicador {
+    background-color: var(--rp-116);
+    color: #ffffff;
+    border: 3px solid #ffffff;
+    padding: 16px 32px;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .banner-categoria:hover .banner-indicador {
+    background-color: #ffffff;
+    color: var(--rp-116);
+    border-color: var(--rp-116);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+  }
+
+  .banner-indicador .flecha {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    font-size: 14px;
+  }
+
+  .banner-categoria.activo .flecha,
+  .banner-categoria.banner-abierto .flecha {
+    transform: rotate(180deg);
+  }
+
+  .contenedor-productos {
+    padding-top: 24px;
+    animation: desplegarSuave 0.35s ease forwards;
+  }
+
+  .grid-arreglos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .titulo-encima-banner {
+      font-size: 19px;
+    }
+
+    .banner-categoria {
+      height: 205px;
+    }
+
+    .banner-overlay {
+      justify-content: center;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .banner-indicador {
+      padding: 14px 26px;
+      font-size: 13px;
+    }
+
+    .grid-arreglos {
+      grid-template-columns: 1fr;
+    }
+  }
 }
 
-/* Accesibilidad: reducir movimiento */
+/* ==========================================================================
+   UTILIDADES Y ACCESIBILIDAD
+   ========================================================================== */
+@layer utilities {
+  .hidden {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .espiral-activa,
   .muro-floral,
-  .capa-flotante {
+  .capa-flotante,
+  .contenedor-productos {
     animation: none !important;
   }
-}
-@keyframes mover-muro-floral {
-  0% {
-    transform: translate3d(calc(var(--mx) * -28px), calc(var(--my) * -20px), 0) scale(1.12);
-  }
-  50% {
-    transform: translate3d(calc(var(--mx) * -28px - 14px), calc(var(--my) * -20px - 10px), 0) scale(1.17);
-  }
-  100% {
-    transform: translate3d(calc(var(--mx) * -28px), calc(var(--my) * -20px), 0) scale(1.12);
-  }
-}
-
-#pagina-inicio .muro-floral {
-  animation: mover-muro-floral 9s ease-in-out infinite !important;
-  will-change: transform;
-}
-
-#pagina-inicio .capa-flotante {
-  animation: none !important;
-  transform: none !important;
 }

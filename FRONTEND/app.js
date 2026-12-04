@@ -11,6 +11,8 @@ const paneles = document.querySelectorAll(".sec-panel");
 const gridProductosEl = document.getElementById("grid-productos");
 const gridMasPedidosEl = document.getElementById("grid-mas-pedidos");
 const gridRecomendadosEl = document.getElementById("grid-recomendados");
+const bannerMasPedidosEl = document.getElementById("banner-mas-pedidos");
+const bannerRecomendadosEl = document.getElementById("banner-recomendados");
 const vistaDestacadosEl = document.getElementById("vista-destacados");
 const vistaCatalogoEl = document.getElementById("vista-catalogo");
 const btnVerCatalogoEl = document.getElementById("btn-ver-catalogo");
@@ -28,6 +30,7 @@ const asesoriaFeedbackEl = document.getElementById("asesoria-feedback");
 
 // Modal de detalle
 const modalProductoEl = document.getElementById("modal-producto");
+const modalCajaEl = document.getElementById("modal-producto-caja");
 const modalImgEl = document.getElementById("modal-img");
 const modalSubtituloEl = document.getElementById("modal-subtitulo");
 const modalTituloEl = document.getElementById("modal-titulo");
@@ -163,16 +166,27 @@ let variacionActiva = "todos";
 let productoEnModal = null;
 let modoCatalogoActivo = false;
 
-// Parallax en portada
+const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Parallax y progreso de scroll
 let mx = 0;
 let my = 0;
 let sy = 0;
+let scrollProgreso = 0;
 let rafId = null;
 
+function calcularProgresoScroll() {
+  const doc = document.documentElement;
+  const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+  return Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+}
+
 function aplicarParallax() {
-  document.documentElement.style.setProperty("--mx", mx.toFixed(3));
-  document.documentElement.style.setProperty("--my", my.toFixed(3));
-  document.documentElement.style.setProperty("--sy", `${sy.toFixed(1)}px`);
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty("--mx", mx.toFixed(3));
+  rootStyle.setProperty("--my", my.toFixed(3));
+  rootStyle.setProperty("--sy", `${sy.toFixed(1)}px`);
+  rootStyle.setProperty("--scroll-progreso", scrollProgreso.toFixed(4));
   rafId = null;
 }
 
@@ -196,10 +210,106 @@ window.addEventListener(
   "scroll",
   () => {
     sy = window.scrollY;
+    scrollProgreso = calcularProgresoScroll();
     programarParallax();
   },
   { passive: true }
 );
+
+window.addEventListener("resize", () => {
+  scrollProgreso = calcularProgresoScroll();
+  programarParallax();
+});
+
+// Revelado escalonado e interacción táctil/cursor en tarjetas
+const observadorTarjetas =
+  "IntersectionObserver" in window
+    ? new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.classList.remove("tarjeta-preparada");
+            el.classList.add("tarjeta-revelada");
+            observadorTarjetas.unobserve(el);
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      )
+    : null;
+
+function activarInteraccionesTarjetas(contenedor) {
+  if (!contenedor) return;
+  const tarjetas = contenedor.querySelectorAll(".tarjeta-editorial");
+  const reducirMovimiento = reduceMotionQuery.matches;
+
+  tarjetas.forEach((tarjeta, idx) => {
+    if (reducirMovimiento || !observadorTarjetas) {
+      tarjeta.classList.remove("tarjeta-preparada");
+      tarjeta.classList.add("tarjeta-revelada");
+    } else {
+      tarjeta.classList.remove("tarjeta-revelada");
+      tarjeta.classList.add("tarjeta-preparada");
+      tarjeta.style.setProperty("--delay-revelado", `${Math.min(idx * 55, 330)}ms`);
+      observadorTarjetas.observe(tarjeta);
+    }
+
+    if (reducirMovimiento || tarjeta.dataset.fxBound === "1") return;
+    tarjeta.dataset.fxBound = "1";
+
+    const cajaImagen = tarjeta.querySelector(".caja-arreglo-centrada");
+
+    tarjeta.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = tarjeta.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+      tarjeta.style.setProperty("--tilt-x", `${(-ny * 4.5).toFixed(2)}deg`);
+      tarjeta.style.setProperty("--tilt-y", `${(nx * 4.5).toFixed(2)}deg`);
+
+      if (cajaImagen) {
+        cajaImagen.style.setProperty("--bg-px", `${(50 + nx * 8).toFixed(1)}%`);
+        cajaImagen.style.setProperty("--bg-py", `${(38 + ny * 8).toFixed(1)}%`);
+      }
+    });
+
+    tarjeta.addEventListener("pointerleave", () => {
+      tarjeta.style.setProperty("--tilt-x", "0deg");
+      tarjeta.style.setProperty("--tilt-y", "0deg");
+      if (cajaImagen) {
+        cajaImagen.style.setProperty("--bg-px", "50%");
+        cajaImagen.style.setProperty("--bg-py", "38%");
+      }
+    });
+  });
+}
+
+// Profundidad suave del fondo dentro del modal al mover el cursor
+(function () {
+  if (!modalCajaEl) return;
+  const cajaModal = modalCajaEl.querySelector(".caja-modal-centrada");
+  if (!cajaModal) return;
+
+  modalCajaEl.addEventListener("pointermove", (e) => {
+    if (reduceMotionQuery.matches || e.pointerType !== "mouse") return;
+    const rect = cajaModal.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const nx = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
+    const ny = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
+
+    cajaModal.style.setProperty("--bg-px", `${(50 + nx * 9).toFixed(1)}%`);
+    cajaModal.style.setProperty("--bg-py", `${(38 + ny * 9).toFixed(1)}%`);
+  });
+
+  modalCajaEl.addEventListener("pointerleave", () => {
+    cajaModal.style.setProperty("--bg-px", "50%");
+    cajaModal.style.setProperty("--bg-py", "38%");
+  });
+})();
 
 function dispararEspiral() {
   if (!espiralFx) return;
@@ -214,6 +324,9 @@ btnEntrar?.addEventListener("click", () => {
     paginaInicio?.classList.add("hidden");
     paginaInterior?.classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "instant" });
+    scrollProgreso = calcularProgresoScroll();
+    programarParallax();
+    activarInteraccionesTarjetas(vistaDestacadosEl);
   }, 260);
 });
 
@@ -243,6 +356,9 @@ function mostrarSeccion(nombre) {
   if (nombre === "productos" && !modoCatalogoActivo) {
     mostrarDestacados();
   }
+
+  scrollProgreso = calcularProgresoScroll();
+  programarParallax();
 }
 
 navButtons.forEach((btn) => {
@@ -267,6 +383,48 @@ botonesMenuCat.forEach((btn) => {
     megaMenuEl?.classList.add("hidden");
   });
 });
+
+// Ocultar y desvanecer progresivamente el menú de líneas al hacer scroll
+(function () {
+  const menuLineas = document.getElementById("mega-menu-categorias");
+  if (!menuLineas) return;
+
+  let ultimoScrollY = window.scrollY;
+
+  function actualizarMenuAlScroll() {
+    if (menuLineas.classList.contains("hidden")) {
+      menuLineas.style.opacity = "";
+      menuLineas.style.transform = "";
+      menuLineas.style.pointerEvents = "";
+      ultimoScrollY = window.scrollY;
+      return;
+    }
+
+    const actualY = window.scrollY;
+    const bajando = actualY > ultimoScrollY;
+    ultimoScrollY = actualY;
+
+    const rangoDesvanecer = 90;
+    const progreso = Math.min(Math.max(actualY / rangoDesvanecer, 0), 1);
+    const opacidad = 1 - progreso;
+    const desplazamientoY = -(progreso * 14);
+
+    menuLineas.style.transition = "opacity 0.12s linear, transform 0.12s linear";
+    menuLineas.style.opacity = opacidad.toFixed(2);
+    menuLineas.style.transform = `translate3d(0, ${desplazamientoY.toFixed(1)}px, 0)`;
+
+    if (bajando && actualY > 55) {
+      menuLineas.classList.add("hidden");
+      menuLineas.style.opacity = "";
+      menuLineas.style.transform = "";
+      menuLineas.style.pointerEvents = "";
+    } else {
+      menuLineas.style.pointerEvents = opacidad < 0.15 ? "none" : "auto";
+    }
+  }
+
+  window.addEventListener("scroll", actualizarMenuAlScroll, { passive: true });
+})();
 
 function formatMoney(value) {
   return Number(value || 0).toLocaleString("es-CO", {
@@ -297,6 +455,12 @@ function abrirModalProducto(item) {
   if (modalPrecioEl) modalPrecioEl.textContent = formatMoney(item.precio);
   if (modalIncluyeEl) modalIncluyeEl.textContent = item.incluye;
   if (modalArchivoInfoEl) modalArchivoInfoEl.textContent = "";
+
+  const cajaModal = modalCajaEl?.querySelector(".caja-modal-centrada");
+  if (cajaModal) {
+    cajaModal.style.setProperty("--bg-px", "50%");
+    cajaModal.style.setProperty("--bg-py", "38%");
+  }
 
   modalProductoEl.classList.remove("hidden");
 }
@@ -374,15 +538,45 @@ function crearTarjetaHtml(item, idx, claseBtn = "btn-consultar-arreglo") {
   `;
 }
 
+function configurarBannerDesplegable(botonBanner, contenedorGrid, abiertoPorDefecto = false) {
+  if (!botonBanner || !contenedorGrid) return;
+
+  function setEstado(abierto) {
+    contenedorGrid.classList.toggle("hidden", !abierto);
+    botonBanner.classList.toggle("banner-abierto", abierto);
+    botonBanner.setAttribute("aria-expanded", String(abierto));
+
+    const textoEstado = botonBanner.querySelector(".banner-estado-texto");
+    if (textoEstado) {
+      textoEstado.textContent = abierto ? "Ocultar diseños" : "Ver diseños";
+    }
+
+    if (abierto) {
+      activarInteraccionesTarjetas(contenedorGrid);
+    }
+
+    scrollProgreso = calcularProgresoScroll();
+    programarParallax();
+  }
+
+  setEstado(abiertoPorDefecto);
+
+  if (botonBanner.dataset.toggleBound === "1") return;
+  botonBanner.dataset.toggleBound = "1";
+
+  botonBanner.addEventListener("click", () => {
+    const estaAbierto = !contenedorGrid.classList.contains("hidden");
+    setEstado(!estaAbierto);
+  });
+}
+
 function renderizarDestacados() {
-  // Más pedidos: empaque de 24 rosas, florero de 12 rosas y canastica de 24 rosas
   const masPedidos = [
     CATALOGO_MAHE.find((i) => i.archivo === "empaque_24_rosas.png"),
     CATALOGO_MAHE.find((i) => i.archivo === "florero_12_rosas.png"),
     CATALOGO_MAHE.find((i) => i.archivo === "canastica_24_rosas.png"),
   ].filter(Boolean);
 
-  // Productos recomendados: varios empaques, floreros y copones (copas)
   const recomendados = [
     CATALOGO_MAHE.find((i) => i.archivo === "empaque_12_rosas.png"),
     CATALOGO_MAHE.find((i) => i.archivo === "empaque_7_gerberas.png"),
@@ -404,6 +598,7 @@ function renderizarDestacados() {
         if (item) abrirModalProducto(item);
       });
     });
+    activarInteraccionesTarjetas(gridMasPedidosEl);
   }
 
   if (gridRecomendadosEl) {
@@ -417,7 +612,12 @@ function renderizarDestacados() {
         if (item) abrirModalProducto(item);
       });
     });
+    activarInteraccionesTarjetas(gridRecomendadosEl);
   }
+
+  // Cambia true/false si quieres que alguno empiece abierto al entrar
+  configurarBannerDesplegable(bannerMasPedidosEl, gridMasPedidosEl, false);
+  configurarBannerDesplegable(bannerRecomendadosEl, gridRecomendadosEl, false);
 }
 
 function mostrarDestacados() {
@@ -427,7 +627,7 @@ function mostrarDestacados() {
   btnVolverDestacadosEl?.classList.add("hidden");
   btnVerCatalogoEl?.classList.remove("hidden");
   if (tituloCategoriaActivaEl) {
-    tituloCategoriaActivaEl.textContent = "Más pedidos y recomendados";
+    tituloCategoriaActivaEl.textContent = "Nuestra selección";
   }
   renderizarDestacados();
 }
@@ -519,6 +719,7 @@ function renderizarProductos() {
       if (item) abrirModalProducto(item);
     });
   });
+  activarInteraccionesTarjetas(gridProductosEl);
 }
 
 function seleccionarCategoria(cat) {
@@ -566,5 +767,7 @@ formAsesoriaEl?.addEventListener("submit", (e) => {
   seleccionarCategoria("todos");
   mostrarDestacados();
   mostrarSeccion("productos");
+  scrollProgreso = calcularProgresoScroll();
+  programarParallax();
   await verificarSalud();
 })();
