@@ -102,6 +102,9 @@
    ========================================================================== */
 @layer components {
   .fondo-editorial {
+    #banner-mas-pedidos img {
+  object-position: center 60%;
+  }
     background-color: var(--terracota-principal);
     color: var(--bg-blanco);
   }
@@ -182,27 +185,26 @@
     overflow: hidden;
     background-color: var(--bg-crema-suave);
     background-image: url("./imagenes/fondo_arreglos.png");
-    background-size: 180% auto;
-    background-position: var(--bg-px, center) var(--bg-py, 38%);
+    background-size: cover;
+    background-position: var(--bg-px, center) var(--bg-py, center);
     background-repeat: no-repeat;
   }
 
-  /* Cajas más compactas y arreglos claramente más pequeños */
   .caja-arreglo-centrada {
-    height: 190px;
-    padding: 26px;
+    height: 205px;
+    padding: 28px;
     border-radius: 6px;
   }
 
   .caja-modal-centrada {
-    height: 300px;
-    padding: 32px;
+    height: 310px;
+    padding: 36px;
   }
 
   @media (min-width: 768px) {
     .caja-modal-centrada {
-      height: 390px;
-      padding: 40px;
+      height: 400px;
+      padding: 44px;
     }
   }
 
@@ -309,7 +311,7 @@
     transform: translateY(-1px);
   }
 
-  /* Títulos encima de cada banner (fuera del fondo verde para máxima lectura) */
+  /* Títulos encima de cada banner */
   .seccion-desplegable {
     max-width: 1120px;
     margin: 0 auto;
@@ -352,7 +354,6 @@
     transform: scale(1.03);
   }
 
-  /* Centrado / posicionamiento del botón grande "Ver diseños" */
   .banner-overlay {
     position: absolute;
     inset: 0;
@@ -368,7 +369,6 @@
     );
   }
 
-  /* Botón grande y muy visible */
   .banner-indicador {
     background-color: var(--rp-116);
     color: #ffffff;
@@ -458,4 +458,34 @@
   .contenedor-productos {
     animation: none !important;
   }
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .espiral-activa,
+  .muro-floral,
+  .capa-flotante {
+    animation: none !important;
+  }
+}
+@keyframes mover-muro-floral {
+  0% {
+    transform: translate3d(calc(var(--mx) * -28px), calc(var(--my) * -20px), 0) scale(1.12);
+  }
+  50% {
+    transform: translate3d(calc(var(--mx) * -28px - 14px), calc(var(--my) * -20px - 10px), 0) scale(1.17);
+  }
+  100% {
+    transform: translate3d(calc(var(--mx) * -28px), calc(var(--my) * -20px), 0) scale(1.12);
+  }
+}
+
+#pagina-inicio .muro-floral {
+  animation: mover-muro-floral 9s ease-in-out infinite !important;
+  will-change: transform;
+}
+
+#pagina-inicio .capa-flotante {
+  animation: none !important;
+  transform: none !important;
 }

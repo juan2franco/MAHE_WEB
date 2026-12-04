@@ -36,7 +36,7 @@
         Una vida de flores y amor
       </h1>
       <p class="text-base sm:text-lg italic text-stone-100/95 max-w-xl mx-auto drop-shadow">
-        Flores y eventos · Empaques, cajas, floreros, canastas, baúles y corazones.
+        Flores y eventos · Empaques, cajas, floreros, canastas, baúles, corazones y variedades.
       </p>
       <div class="pt-4">
         <button
@@ -54,7 +54,7 @@
     </footer>
   </section>
 
-  <!-- SITIO EDITORIAL (Estilo catálogo claro y limpio) -->
+  <!-- SITIO EDITORIAL -->
   <div id="pagina-interior" class="hidden min-h-screen w-full bg-white text-stone-900">
     <div class="bg-[#5c0e2e] text-white text-[11px] tracking-[0.18em] uppercase py-2 px-6 text-center">
       Venus MAHE · Todos los arreglos incluyen tarjeta · Rosas en botón cerrado para abrir en casa
@@ -99,7 +99,7 @@
 
       <!-- Menú desplegable de categorías -->
       <div id="mega-menu-categorias" class="hidden max-w-7xl mx-auto mt-4 pt-4 border-t border-stone-200">
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-left">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4 text-left">
           <button type="button" data-menu-cat="empaque" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
             <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Empaques</span>
             <span class="block text-[11px] text-stone-500 mt-1">Rosas, gerberas y Ferreros Rocher</span>
@@ -124,6 +124,10 @@
             <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Copa y Corazón</span>
             <span class="block text-[11px] text-stone-500 mt-1">Piezas especiales</span>
           </button>
+          <button type="button" data-menu-cat="variedades" class="btn-menu-cat group p-3 rounded-lg hover:bg-stone-50 text-left cursor-pointer">
+            <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-[#5c0e2e] group-hover:text-[#d91e63]">Variedades</span>
+            <span class="block text-[11px] text-stone-500 mt-1">Lirios, anturios, floreros y mixtos</span>
+          </button>
         </div>
       </div>
     </header>
@@ -141,20 +145,6 @@
 
           <div class="flex flex-wrap items-center gap-3">
             <button
-              id="btn-ver-catalogo"
-              type="button"
-              class="text-xs uppercase tracking-[0.14em] px-4 py-2 rounded-full bg-[#5c0e2e] text-white hover:bg-[#d91e63] transition-colors cursor-pointer"
-            >
-              Ver catálogo
-            </button>
-            <button
-              id="btn-volver-destacados"
-              type="button"
-              class="hidden text-xs uppercase tracking-[0.14em] px-3.5 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] transition-colors cursor-pointer"
-            >
-              Más pedidos
-            </button>
-            <button
               id="btn-toggle-menu"
               type="button"
               class="text-xs uppercase tracking-[0.14em] px-3.5 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] transition-colors cursor-pointer"
@@ -165,9 +155,84 @@
           </div>
         </div>
 
-        <!-- VISTA INICIAL: BANNERS DESPLEGABLES -->
+        <!-- BANNERS DESPLEGABLES -->
         <div id="vista-destacados" class="space-y-12">
-          <!-- SECCIÓN 1: DISEÑOS MÁS PEDIDOS -->
+          <!-- 1. NUESTRO CATALOGO -->
+          <section class="seccion-desplegable">
+            <h2 class="titulo-encima-banner">Nuestro Catalogo</h2>
+
+            <button
+              type="button"
+              id="banner-catalogo"
+              class="banner-categoria"
+              aria-expanded="false"
+            >
+              <img src="./imagenes/catalogo.png" alt="Nuestro Catalogo" />
+              <div class="banner-overlay">
+                <span class="banner-indicador">
+                  <span class="banner-estado-texto">Ver diseños</span>
+                  <span class="flecha">▼</span>
+                </span>
+              </div>
+            </button>
+
+            <!-- Desplegable del catálogo general con su menú de categorías -->
+            <div id="contenedor-catalogo-desplegable" class="contenedor-productos hidden">
+              <div id="filtros-categoria" class="flex flex-wrap gap-2 text-xs uppercase tracking-[0.12em] mb-6">
+                <button type="button" data-cat="todos" class="btn-cat pildora-activa px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                  Todos
+                </button>
+                <button type="button" data-cat="empaque" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                  Empaques
+                </button>
+                <button type="button" data-cat="caja" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                  Cajas
+                </button>
+                <button type="button" data-cat="florero" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                  Floreros
+                </button>
+                <button type="button" data-cat="canasta" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                  Canastas y canasticas
+                </button>
+                <button type="button" data-cat="baul" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                  Baúles
+                </button>
+                <button type="button" data-cat="especial" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
+                  Copa y corazón
+                </button>
+              </div>
+
+              <div id="grid-productos" class="grid-arreglos"></div>
+            </div>
+          </section>
+
+          <!-- 2. VARIEDADES -->
+          <section class="seccion-desplegable">
+            <h2 class="titulo-encima-banner">Variedades</h2>
+
+            <button
+              type="button"
+              id="banner-variedades"
+              class="banner-categoria"
+              aria-expanded="false"
+            >
+              <img src="./imagenes/variedades.jpg" alt="Variedades" />
+              <div class="banner-overlay">
+                <span class="banner-indicador">
+                  <span class="banner-estado-texto">Ver diseños</span>
+                  <span class="flecha">▼</span>
+                </span>
+              </div>
+            </button>
+
+            <!-- Desplegable de variedades con filtro de floreros, lirios, anturios y mixtas -->
+            <div id="contenedor-variedades-desplegable" class="contenedor-productos hidden">
+              <div id="barra-subseleccion" class="flex flex-wrap items-center gap-2 mb-6"></div>
+              <div id="grid-variedades" class="grid-arreglos"></div>
+            </div>
+          </section>
+
+          <!-- 3. DISEÑOS MAS PEDIDOS -->
           <section class="seccion-desplegable">
             <h2 class="titulo-encima-banner">Diseños mas pedidos</h2>
 
@@ -189,7 +254,7 @@
             <div id="grid-mas-pedidos" class="contenedor-productos grid-arreglos hidden"></div>
           </section>
 
-          <!-- SECCIÓN 2: NUESTRA RECOMENDACIONES -->
+          <!-- 4. NUESTRA RECOMENDACIONES -->
           <section class="seccion-desplegable">
             <h2 class="titulo-encima-banner">Nuestra recomendaciones</h2>
 
@@ -211,39 +276,6 @@
             <div id="grid-recomendados" class="contenedor-productos grid-arreglos hidden"></div>
           </section>
         </div>
-
-        <!-- VISTA CATÁLOGO COMPLETO -->
-        <div id="vista-catalogo" class="hidden space-y-6">
-          <div class="space-y-3">
-            <div id="filtros-categoria" class="flex flex-wrap gap-2 text-xs uppercase tracking-[0.12em]">
-              <button type="button" data-cat="todos" class="btn-cat pildora-activa px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-                Todos
-              </button>
-              <button type="button" data-cat="empaque" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-                Empaques
-              </button>
-              <button type="button" data-cat="caja" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-                Cajas
-              </button>
-              <button type="button" data-cat="florero" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-                Floreros
-              </button>
-              <button type="button" data-cat="canasta" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-                Canastas y canasticas
-              </button>
-              <button type="button" data-cat="baul" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-                Baúles
-              </button>
-              <button type="button" data-cat="especial" class="btn-cat border-stone-300 text-stone-700 hover:border-[#d91e63] hover:text-[#d91e63] px-4 py-1.5 rounded-full border transition-colors cursor-pointer">
-                Copa y corazón
-              </button>
-            </div>
-
-            <div id="barra-subseleccion" class="flex flex-wrap items-center gap-2"></div>
-          </div>
-
-          <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-9 pt-2"></div>
-        </div>
       </section>
 
       <!-- 2. SOBRE NOSOTROS -->
@@ -256,7 +288,7 @@
           Cada arreglo incluye tarjeta personalizada y se envía en rosas con el botón cerrado para que, en pocos días, disfrutes su apertura y transformación.
         </p>
         <p class="text-sm text-stone-500 leading-relaxed">
-          Contamos con arreglos en empaques, cajas, floreros, canastas y canasticas, baúles, copas y corazones.
+          Contamos con arreglos en empaques, cajas, floreros, canastas y canasticas, baúles, copas, corazones y variedades con lirios y anturios.
         </p>
       </section>
 
@@ -273,7 +305,7 @@
           <div class="border border-stone-200 p-6 space-y-2 tarjeta-evento">
             <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c0e2e]">Empaques y Cajas</h3>
             <p class="text-xs text-stone-600 leading-relaxed">
-              Detalles de mano en rosas, gerberas y combinaciones con Ferreros Rocher.
+              Detalles de mano en rosas, gerberas, lirios, anturios y combinaciones con Ferreros Rocher.
             </p>
           </div>
           <div class="border border-stone-200 p-6 space-y-2 tarjeta-evento">
